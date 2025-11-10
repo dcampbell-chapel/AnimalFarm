@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Farm Character Development - Class C</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles to set Inter as the primary font and define theme colors (Monochromatic Red Motif) */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        :root {
+            --color-primary: #B30000; /* Deep Red (Headers, Buttons, Strong Text) */
+            --color-secondary: #CC0000; /* Slightly deeper Red (Accents, Borders) */
+            --color-background: #FFCCCC; /* Light Red/Pink page background */
+            --color-text: #1e1e1e; /* Dark text for readability on light background */
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-background);
+            color: var(--color-text); /* Ensure body text is dark on light background */
+        }
+
+        /* Hide the character pages by default */
+        .character-page {
+            display: none;
+        }
+
+        /* Styling for the list items */
+        .character-link {
+            transition: all 0.2s;
+        }
+        /* Hover state provides a subtle background change for visual feedback on white card */
+        .character-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+            background-color: #FFF5F5; /* Very light pink tint on hover for white cards */
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+
+    <div id="app-container" class="max-w-4xl mx-auto">
+        <!-- Main Header (White Card) -->
+        <header class="text-center mb-10 p-6 bg-white rounded-xl shadow-lg border-b-4 border-[var(--color-secondary)]">
+            <h1 class="text-3xl md:text-5xl font-extrabold text-[var(--color-primary)] tracking-tight">
+                Animal Farm Character Development
+            </h1>
+            <p class="mt-2 text-lg text-gray-600">Student Project Portfolio: Exploring Characterization</p>
+        </header>
+
+        <!-- 1. Home Page View (White Card) -->
+        <section id="home-page" class="p-6 bg-white rounded-xl shadow-lg">
+            <h2 class="text-2xl font-bold mb-6 text-[var(--color-primary)] border-b pb-2 border-gray-200">Character Group Pages — C Period</h2>
+            
+            <ul id="character-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Links will be populated by JavaScript -->
+            </ul>
+        </section>
+
+        <!-- 2. Character Pages (Placeholders) (White Cards) -->
+
+        <!-- Snowball Page -->
+        <section id="snowball-page" class="character-page p-6 bg-white rounded-xl shadow-lg">
+            <h2 class="text-3xl font-extrabold text-[var(--color-primary)] mb-4">Snowball</h2>
+            <div id="snowball-content" class="text-gray-700 space-y-4">
+                <!-- Student Content Placeholder -->
+                <p><strong>Group:</strong> Mariana, Sofia, JP, Eduardo V</p>
+                <p class="text-xl italic p-4 bg-gray-50 border-l-4 border-[var(--color-secondary)]">
+                    This is the dedicated space for the **Snowball** group's project.
+                </p>
+                <div class="mt-6 p-4 bg-pink-100 border border-red-300 rounded">
+                    <h3 class="font-semibold text-red-700">Mock Content Template:</h3>
+                    <p>Snowball represents the idealistic but ultimately exiled intellectual, often compared to Leon Trotsky. The student project focuses on how his initial idealism contrasts with Napoleon's manipulative pragmatism.</p>
+                </div>
+            </div>
+            <!-- Back button uses Primary Red -->
+            <button onclick="navigate('home')" class="mt-8 px-6 py-2 bg-[var(--color-primary)] text-white font-semibold rounded-full hover:bg-red-700 transition duration-150 shadow-md">
+                ← Back to Character List
+            </button>
+        </section>
+
+        <!-- Napoleon Page -->
+        <section id="napoleon-page" class="character-page p-6 bg-white rounded-xl shadow-lg">
+            <h2 class="text-3xl font-extrabold text-[var(--color-primary)] mb-4">Napoleon</h2>
+            <div id="napoleon-content" class="text-gray-700 space-y-4">
+                <p><strong>Group:</strong> Helena, Antonio, Lucca</p>
+                <p class="text-xl italic p-4 bg-gray-50 border-l-4 border-[var(--color-secondary)]">
+                    This is the dedicated space for the **Napoleon** group's project.
+                </p>
+                <div class="mt-6 p-4 bg-pink-100 border border-red-300 rounded">
+                    <h3 class="font-semibold text-red-700">Mock Content Template:</h3>
+                    <p>Napoleon embodies the ruthless, totalitarian dictator. The project explores the direct and indirect characterization techniques Orwell uses to portray him as a corrupt leader.</p>
+                </div>
+            </div>
+            <!-- Back button uses Primary Red -->
+            <button onclick="navigate('home')" class="mt-8 px-6 py-2 bg-[var(--color-primary)] text-white font-semibold rounded-full hover:bg-red-700 transition duration-150 shadow-md">
+                ← Back to Character List
+            </button>
+        </section>
+
+        <!-- The Humans Page -->
+        <section id="the-humans-page" class="character-page p-6 bg-white rounded-xl shadow-lg">
+            <h2 class="text-3xl font-extrabold text-[var(--color-primary)] mb-4">The Humans</h2>
+            <div id="the-humans-content" class="text-gray-700 space-y-4">
+                <p><strong>Group:</strong> Anna Be, Lorena, Arthur, Rafael</p>
+                <p class="text-xl italic p-4 bg-gray-50 border-l-4 border-[var(--color-secondary)]">
+                    This is the dedicated space for **The Humans** group's project.
+                </p>
+                <div class="mt-6 p-4 bg-pink-100 border border-red-300 rounded">
+                    <h3 class="font-semibold text-red-700">Mock Content Template:</h3>
+                    <p>This group focuses on the depiction of Mr. Jones, Mr. Pilkington, and Mr. Frederick, and their representation of the decadent and capitalist outsiders.</p>
+                </div>
+            </div>
+            <!-- Back button uses Primary Red -->
+            <button onclick="navigate('home')" class="mt-8 px-6 py-2 bg-[var(--color-primary)] text-white font-semibold rounded-full hover:bg-red-700 transition duration-150 shadow-md">
+                ← Back to Character List
+            </button>
+        </section>
+
+        <!-- Boxer Page -->
+        <section id="boxer-page" class="character-page p-6 bg-white rounded-xl shadow-lg">
+            <h2 class="text-3xl font-extrabold text-[var(--color-primary)] mb-4">Boxer</h2>
+            <div id="boxer-content" class="text-gray-700 space-y-4">
+                <p><strong>Group:</strong> Maria, Sarah, Gondo</p>
+                <p class="text-xl italic p-4 bg-gray-50 border-l-4 border-[var(--color-secondary)]">
+                    This is the dedicated space for the **Boxer** group's project.
+                </p>
+                <div class="mt-6 p-4 bg-pink-100 border border-red-300 rounded">
+                    <h3 class="font-semibold text-red-700">Mock Content Template:</h3>
+                    <p>Boxer is the dedicated working class. The project will analyze how his loyalty and strength are tragically exploited by the pig leadership.</p>
+                </div>
+            </div>
+            <!-- Back button uses Primary Red -->
+            <button onclick="navigate('home')" class="mt-8 px-6 py-2 bg-[var(--color-primary)] text-white font-semibold rounded-full hover:bg-red-700 transition duration-150 shadow-md">
+                ← Back to Character List
+            </button>
+        </section>
+        
+        <!-- Benjamin & Moses Page -->
+        <section id="benjamin-moses-page" class="character-page p-6 bg-white rounded-xl shadow-lg">
+            <h2 class="text-3xl font-extrabold text-[var(--color-primary)] mb-4">Benjamin & Moses</h2>
+            <div id="benjamin-moses-content" class="text-gray-700 space-y-4">
+                <p><strong>Group:</strong> Rafaela, Julia, Matheus</p>
+                <p class="text-xl italic p-4 bg-gray-50 border-l-4 border-[var(--color-secondary)]">
+                    This is the dedicated space for the **Benjamin & Moses** group's project.
+                </p>
+                <div class="mt-6 p-4 bg-pink-100 border border-red-300 rounded">
+                    <h3 class="font-semibold text-red-700">Mock Content Template:</h3>
+                    <p>This page contrasts Benjamin's knowing cynicism with Moses's religious distraction, examining their passive roles in the face of tyranny.</p>
+                </div>
+            </div>
+            <!-- Back button uses Primary Red -->
+            <button onclick="navigate('home')" class="mt-8 px-6 py-2 bg-[var(--color-primary)] text-white font-semibold rounded-full hover:bg-red-700 transition duration-150 shadow-md">
+                ← Back to Character List
+            </button>
+        </section>
+
+        <!-- Squealer Page -->
+        <section id="squealer-page-c" class="character-page p-6 bg-white rounded-xl shadow-lg">
+            <h2 class="text-3xl font-extrabold text-[var(--color-primary)] mb-4">Squealer</h2>
+            <div id="squealer-content-c" class="text-gray-700 space-y-4">
+                <p><strong>Group:</strong> Valentina, Ana Lu, Felipe</p>
+                <p class="text-xl italic p-4 bg-gray-50 border-l-4 border-[var(--color-secondary)]">
+                    This is the dedicated space for the **Squealer** group's project.
+                </p>
+                <div class="mt-6 p-4 bg-pink-100 border border-red-300 rounded">
+                    <h3 class="font-semibold text-red-700">Mock Content Template:</h3>
+                    <p>Squealer, the propagandist, will be analyzed in terms of his linguistic manipulation and rhetorical skill, which keeps the other animals in line.</p>
+                </div>
+            </div>
+            <!-- Back button uses Primary Red -->
+            <button onclick="navigate('home')" class="mt-8 px-6 py-2 bg-[var(--color-primary)] text-white font-semibold rounded-full hover:bg-red-700 transition duration-150 shadow-md">
+                ← Back to Character List
+            </button>
+        </section>
+
+        <!-- Mollie, Clover & The Hens Page -->
+        <section id="mollie-clover-hens-page" class="character-page p-6 bg-white rounded-xl shadow-lg">
+            <h2 class="text-3xl font-extrabold text-[var(--color-primary)] mb-4">Mollie, Clover & The Hens</h2>
+            <div id="mollie-clover-hens-content" class="text-gray-700 space-y-4">
+                <p><strong>Group:</strong> Nina, Maria Antonia, Eduardo L., João</p>
+                <p class="text-xl italic p-4 bg-gray-50 border-l-4 border-[var(--color-secondary)]">
+                    This is the dedicated space for the **Mollie, Clover & The Hens** group's project.
+                </p>
+                <div class="mt-6 p-4 bg-pink-100 border border-red-300 rounded">
+                    <h3 class="font-semibold text-red-700">Mock Content Template:</h3>
+                    <p>This comprehensive page examines the roles of the three female characters, focusing on themes of vanity, maternal instinct, and passive resistance within the revolution.</p>
+                </div>
+            </div>
+            <!-- Back button uses Primary Red -->
+            <button onclick="navigate('home')" class="mt-8 px-6 py-2 bg-[var(--color-primary)] text-white font-semibold rounded-full hover:bg-red-700 transition duration-150 shadow-md">
+                ← Back to Character List
+            </button>
+        </section>
+
+    </div>
+
+    <script>
+        // Data structure for the characters and their groups (Class C)
+        const characterData = [
+            { id: 'snowball', name: 'Snowball', group: 'Mariana, Sofia, JP, Eduardo V' },
+            { id: 'napoleon', name: 'Napoleon', group: 'Helena, Antonio, Lucca' },
+            { id: 'the-humans', name: 'The Humans', group: 'Anna Be, Lorena, Arthur, Rafael' },
+            { id: 'boxer', name: 'Boxer', group: 'Maria, Sarah, Gondo' },
+            { id: 'benjamin-moses', name: 'Benjamin & Moses', group: 'Rafaela, Julia, Matheus' },
+            { id: 'squealer-c', name: 'Squealer', group: 'Valentina, Ana Lu, Felipe' },
+            { id: 'mollie-clover-hens', name: 'Mollie, Clover & The Hens', group: 'Nina, Maria Antonia, Eduardo L., João' }
+        ];
+
+        // Function to dynamically create the list on the home page
+        function initializeHomePage() {
+            const list = document.getElementById('character-list');
+            list.innerHTML = ''; // Clear existing list items
+            
+            characterData.forEach(char => {
+                const li = document.createElement('li');
+                const displayGroup = char.group;
+
+                li.innerHTML = `
+                    <button onclick="navigate('${char.id}')" 
+                            class="character-link w-full p-4 text-left bg-white border border-gray-200 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-[var(--color-primary)] transition duration-150 ease-in-out">
+                        <span class="text-xl font-bold text-[var(--color-primary)] block">${char.name}</span>
+                        <span class="text-sm text-gray-500 block mt-1">Group: ${displayGroup}</span>
+                        <span class="text-xs text-[var(--color-primary)] mt-2 inline-block font-medium">Click to View Page →</span>
+                    </button>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        // Navigation function to switch between the home page and character pages
+        function navigate(pageId) {
+            const homePage = document.getElementById('home-page');
+            const characterPages = document.querySelectorAll('.character-page');
+
+            // Hide all pages first
+            homePage.style.display = 'none';
+            characterPages.forEach(page => {
+                page.style.display = 'none';
+            });
+
+            // Show the requested page
+            if (pageId === 'home') {
+                homePage.style.display = 'block';
+                // Scroll to the top of the container
+                document.getElementById('app-container').scrollIntoView({ behavior: 'smooth' });
+            } else {
+                // Adjusting the target page ID for sections with unique IDs
+                let targetId = pageId;
+                if (pageId === 'squealer-c') targetId = 'squealer-page-c'; 
+                else if (pageId === 'benjamin-moses') targetId = 'benjamin-moses-page';
+                else if (pageId === 'mollie-clover-hens') targetId = 'mollie-clover-hens-page';
+                else targetId = pageId + '-page';
+
+                const targetPage = document.getElementById(targetId);
+
+                if (targetPage) {
+                    targetPage.style.display = 'block';
+                    // Scroll to the top of the container
+                    document.getElementById('app-container').scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        }
+
+        // Initialize the home page list and set the initial view
+        window.onload = () => {
+            initializeHomePage();
+            navigate('home'); // Ensure the home page is visible on load
+        };
+    </script>
+</body>
+</html>
